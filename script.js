@@ -260,15 +260,59 @@ function renderFeatured() {
     '<a class="ft-img" href="#project/' + p.id + '" aria-label="' + esc(p.title) + '"><img src="' + A + p.cover + '" alt="' + esc(p.title) + '" loading="lazy" width="1410" height="1057"></a>';
 }
 
+/* every poster of a project (from its groups), for the card strip + lightbox */
+function projectWork(p) {
+  var seen = {}, imgs = [], vids = 0;
+  (p.groups || []).forEach(function (g) {
+    if (g.videos) vids += g.videos.length;
+    if (g.logos || !g.imgs) return;
+    g.imgs.forEach(function (im) {
+      if (im[0].indexOf('work/') !== 0 || seen[im[0]]) return;
+      seen[im[0]] = 1; imgs.push({ f: im[0].slice(5), t: im[1] });
+    });
+  });
+  return { imgs: imgs, vids: vids, p: p };
+}
+function countLabel(w) {
+  var fr = lang === 'fr', out = [];
+  if (w.imgs.length) out.push(w.imgs.length + ' ' + (fr ? 'affiche' : 'poster') + (w.imgs.length > 1 ? 's' : ''));
+  if (w.vids) out.push(w.vids + ' ' + (fr ? 'vidéo' : 'video') + (w.vids > 1 ? 's' : ''));
+  if (!out.length && w.p) {
+    (w.p.groups || []).forEach(function (g) {
+      if (g.logos) out.push('Logo');
+      else if (g.narrow) out.push(fr ? 'Charte graphique' : 'Brand guidelines');
+    });
+  }
+  return out.join(' · ');
+}
+var SHOW = 5;
 function renderProjects() {
   $('projects').innerHTML = PROJECTS.map(function (p, i) {
     var href = p.external ? p.external + '" target="_blank" rel="noopener' : '#project/' + p.id;
-    return '<a class="project" href="' + href + '" data-rv>' +
-      '<div class="p-img"><img src="' + A + p.cover + '" alt="' + esc(p.title) + '" loading="lazy" width="1410" height="1057"><span class="p-open">' + (p.external ? 'Instagram ↗' : u('view') + ' →') + '</span></div>' +
+    var w = projectWork(p), cnt = countLabel(w);
+    var strip = '';
+    if (w.imgs.length) {
+      var show = w.imgs.slice(0, SHOW), more = w.imgs.length - show.length;
+      strip = '<div class="p-strip" role="list">' + show.map(function (im, k) {
+        var last = more > 0 && k === show.length - 1;
+        return last
+          ? '<a class="p-th more" role="listitem" href="#project/' + p.id + '"><img src="' + A + 'thumbs/' + im.f + '" alt="" loading="lazy"><span>+' + (more + 1) + '</span></a>'
+          : '<button type="button" class="p-th" role="listitem" data-p="' + i + '" data-k="' + k + '" aria-label="' + esc(im.t) + '"><img src="' + A + 'thumbs/' + im.f + '" alt="' + esc(im.t) + '" loading="lazy"></button>';
+      }).join('') + '</div>';
+    }
+    return '<article class="project-wrap" data-rv><a class="project" href="' + href + '">' +
+      '<div class="p-img"><img src="' + A + p.cover + '" alt="' + esc(p.title) + '" loading="lazy" width="1410" height="1057">' +
+      (cnt ? '<span class="p-count">' + cnt + '</span>' : '') +
+      '<span class="p-open">' + (p.external ? 'Instagram ↗' : u('view') + ' →') + '</span></div>' +
       '<div class="p-meta"><span class="p-num">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="p-tag">' + esc(tr(p.tag)) + '</span>' +
-      '<h3>' + esc(p.title) + '</h3><p>' + esc(tr(p.short)) + '</p></div></a>';
+      '<h3>' + esc(p.title) + '</h3><p>' + esc(tr(p.short)) + '</p></div></a>' + strip + '</article>';
   }).join('');
 }
+$('projects').addEventListener('click', function (e) {
+  var t = e.target.closest('button.p-th'); if (!t) return;
+  var p = PROJECTS[+t.dataset.p];
+  openLB(projectWork(p).imgs.map(function (im) { return { src: A + 'work/' + im.f, t: im.t.indexOf(p.title) === 0 ? im.t : p.title + ' — ' + im.t }; }), +t.dataset.k);
+});
 
 var curFilter = 'all';
 function renderPosters() {
