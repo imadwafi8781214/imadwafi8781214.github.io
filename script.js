@@ -1,0 +1,546 @@
+/* =========================================================
+   CONTENT — edit these lists to add / remove work.
+   Text fields have an English (en) and French (fr) version.
+   ========================================================= */
+var A = 'assets/';
+
+var CLIENTS = ['Al Akhawayn University', 'Hina Sushi', 'Les Montagnes', 'AFC', 'NeoStreet', 'Zn9a Studio', 'Gaming School', 'Fast Go Delivery', 'Berbère', 'Mini Puzzle'];
+
+/* ---------- Projects (each one gets its own page) ----------
+   groups: sections inside the project page.
+   imgs: list of [file, caption]   videos: keys of VIDEOS
+*/
+var PROJECTS = [
+  {
+    id: 'al-akhawayn', cover: 'covers/open-doors.jpg', title: 'Al Akhawayn University',
+    tag: { en: 'Internship · Campaigns', fr: 'Stage · Campagnes' },
+    short: { en: 'Campus campaigns in print, social media and motion.', fr: 'Campagnes du campus en print, réseaux sociaux et motion.' },
+    intro: { en: 'During my internship at Al Akhawayn University (Ifrane) I designed the visual communication of the campus: Open Doors, national days, Youth Day, the AI Forum and more. Every campaign was delivered as a poster, social posts, stories and After Effects animations.',
+             fr: 'Pendant mon stage à l’Université Al Akhawayn (Ifrane), j’ai conçu la communication visuelle du campus : Open Doors, fêtes nationales, Youth Day, le Forum IA et plus encore. Chaque campagne a été déclinée en affiche, posts, stories et animations After Effects.' },
+    meta: { client: 'Al Akhawayn University', role: { en: 'Graphic designer & motion (intern)', fr: 'Graphiste & motion (stagiaire)' }, year: '2026', deliv: { en: 'Posters, social, stories, motion', fr: 'Affiches, social, stories, motion' } },
+    featured: true,
+    numbers: [['23+', { en: 'Posters', fr: 'Affiches' }], ['6', { en: 'Campaigns', fr: 'Campagnes' }], ['6', { en: 'Motion pieces', fr: 'Vidéos motion' }], ['5', { en: 'Formats per campaign', fr: 'Formats par campagne' }]],
+    campaigns: ['Open Doors', 'Throne Day', 'Revolution of the King and the People', 'Youth Day', 'AI Forum', 'Islamic New Year'],
+    story: [
+      { t: { en: 'The context', fr: 'Le contexte' },
+        p: { en: 'Al Akhawayn is one of Morocco’s leading universities, with a strong and recognizable visual identity. Every visual had to respect that identity while still feeling fresh enough to stand out on campus walls and on social media.',
+             fr: 'Al Akhawayn est l’une des universités de référence au Maroc, avec une identité visuelle forte et reconnaissable. Chaque visuel devait respecter cette identité tout en restant assez frais pour se démarquer sur les murs du campus et sur les réseaux sociaux.' } },
+      { t: { en: 'My role', fr: 'Mon rôle' },
+        p: { en: 'Working with the university’s communication team, I took each event from brief to final files: concept, poster, bilingual Arabic / English layouts, adaptations for posts, stories and screens, and short After Effects animations.',
+             fr: 'En collaboration avec l’équipe communication de l’université, j’ai mené chaque événement du brief aux fichiers finaux : concept, affiche, mises en page bilingues arabe / anglais, déclinaisons en posts, stories et écrans, et courtes animations After Effects.' } },
+      { t: { en: 'What I learned', fr: 'Ce que j’ai appris' },
+        p: { en: 'Delivering fast on real event deadlines, keeping a whole series consistent across many formats, and designing for an institution with high standards — skills I now bring to every project.',
+             fr: 'Livrer vite face à de vraies échéances d’événements, garder toute une série cohérente sur de nombreux formats, et concevoir pour une institution exigeante — des compétences que j’applique aujourd’hui à chaque projet.' } }
+    ],
+    groups: [
+      { t: { en: 'Key posters', fr: 'Affiches principales' }, cols: 4, imgs: [
+        ['work/aui-open-doors-portrait.jpg', 'Open Doors'], ['work/aui-4th-july-portrait.jpg', 'Open Doors · 4th July'], ['work/aui-shuttle.jpg', 'Open Doors · Free shuttle'], ['work/aui-morocco-canada.jpg', 'Open Doors · Morocco vs Canada'],
+        ['work/aui-revolution-portrait.jpg', 'Revolution of the King and the People'], ['work/aui-revolution-frame.jpg', 'Revolution · 73rd anniversary'], ['work/aui-youth-day.jpg', 'Happy Youth Day'], ['work/aui-youth-day-2.jpg', 'Youth Day'],
+        ['work/aui-14.jpg', 'Throne Day · Parade'], ['work/aui-15.jpg', 'Throne Day · Arabic & English'], ['work/aui-16.jpg', 'Throne Day · Gold'], ['work/aui-ai-forum.jpg', 'AUI Artificial Intelligence Forum'],
+        ['work/aui-12.jpg', 'Happy Islamic New Year 1448'], ['work/aui-13.jpg', 'Islamic New Year · Arabic'], ['work/aui-morocco-france.jpg', 'Morocco vs France']
+      ] },
+      { t: { en: 'One design, every format', fr: 'Un design, tous les formats' }, note: { en: 'Each campaign adapted for stories, posts, screens and print.', fr: 'Chaque campagne adaptée aux stories, posts, écrans et à l’impression.' }, cols: 4, imgs: [
+        ['work/aui-open-doors-story.jpg', 'Open Doors · Story 9:16'], ['work/aui-4th-july-story.jpg', '4th July · Story 9:16'], ['work/aui-revolution-story.jpg', 'Revolution · Story 9:16'], ['work/aui-open-doors-square.jpg', 'Open Doors · Post 1:1'],
+        ['work/aui-4th-july-square.jpg', '4th July · Post 1:1'], ['work/aui-open-doors-landscape.jpg', 'Open Doors · Screen 16:9'], ['work/aui-revolution-landscape.jpg', 'Revolution · Landscape'], ['work/aui-ai-forum-invitation.jpg', 'AI Forum · Invitation']
+      ] },
+      { t: { en: 'Motion', fr: 'Motion' }, videos: [['aui-open-doors-landscape', 'f'], ['aui-open-doors-story', 't'], ['aui-morocco-canada', 't'], ['aui-open-doors-portrait', 't'], ['aui-throne-day', 'w'], ['aui-throne-day-2', 'w']] }
+    ]
+  },
+  {
+    id: 'hina-sushi', cover: 'covers/hina-sushi.jpg', title: 'Hina Sushi',
+    tag: { en: 'Branding · Social media', fr: 'Branding · Réseaux sociaux' },
+    short: { en: 'Full brand for a sushi restaurant in Azrou.', fr: 'Identité complète d’un restaurant de sushi à Azrou.' },
+    intro: { en: 'A complete identity for a sushi spot in Azrou, built around a coral sun on a dark background and a playful character. The system covers the logo and its variations, the brand board, social posts and a clean digital menu.',
+             fr: 'Une identité complète pour un restaurant de sushi à Azrou, construite autour d’un soleil corail sur fond sombre et d’un personnage ludique. Le système couvre le logo et ses déclinaisons, la charte, les posts et un menu digital.' },
+    meta: { client: 'Hina Sushi, Azrou', role: { en: 'Brand designer', fr: 'Designer de marque' }, year: '2026', deliv: { en: 'Logo, guidelines, posts, menu', fr: 'Logo, charte, posts, menu' } },
+    link: ['Instagram ↗', 'https://instagram.com/hina.sushi_azrou'],
+    groups: [
+      { t: { en: 'Logo variations', fr: 'Déclinaisons du logo' }, cols: 4, logos: true, fill: true, imgs: [['logos/hina-sushi.png', 'Black'], ['logos/hina-sushi-2.png', 'Black · alt'], ['logos/hina-sushi-3.png', 'Burgundy'], ['logos/hina-sushi-4.png', 'Grey']] },
+      { t: { en: 'Posters', fr: 'Affiches' }, cols: 2, imgs: [['work/hina-chaque-bouchee.jpg', 'À chaque bouchée'], ['work/hina-kol-9et3a.jpg', 'في السوشي في كل قطعة']] },
+      { t: { en: 'Brand board', fr: 'Planche de marque' }, cols: 1, narrow: true, imgs: [['guides/hina-sushi-board.jpg', 'Hina Sushi · Brand board']] }
+    ]
+  },
+  {
+    id: 'afc', cover: 'covers/afc.jpg', title: 'AFC',
+    tag: { en: 'Fashion · Social campaigns', fr: 'Mode · Campagnes social media' },
+    short: { en: '54 posters in 18 campaigns for a fashion label.', fr: '54 affiches en 18 campagnes pour une marque de mode.' },
+    intro: { en: 'Social content for AFC, a modern clothing label. 18 campaigns of three posters each — every set is built as a swipeable carousel with its own idea, palette and typography (“Craft is currency”, “Precision in every fiber”, “Less noise, more you”…) while the AFC voice stays the same: bold type, editorial photography and a quiet, confident tone. The series is completed by short AI-assisted fashion films.',
+             fr: 'Contenu social pour AFC, une marque de vêtements moderne. 18 campagnes de trois affiches — chaque série est pensée comme un carrousel avec sa propre idée, sa palette et sa typographie (« Craft is currency », « Precision in every fiber », « Less noise, more you »…) tout en gardant la voix AFC : typographie forte, photo éditoriale et ton calme et assuré. La série est complétée par de courts films de mode réalisés avec l’IA.' },
+    meta: { client: 'AFC Clothing', role: { en: 'Art direction & design', fr: 'Direction artistique & design' }, year: '2026', deliv: { en: '54 posters, 3 short films', fr: '54 affiches, 3 courts films' } },
+    groups: [
+      { t: { en: '18 campaigns · 3 posters each', fr: '18 campagnes · 3 affiches chacune' }, note: { en: 'Each row is one carousel.', fr: 'Chaque ligne est un carrousel.' }, cols: 3, even: true, imgs: (function () { var a = []; for (var i = 1; i <= 54; i++) a.push(['work/afc-' + (i < 10 ? '0' : '') + i + '.jpg', 'AFC · ' + Math.ceil(i / 3) + '/18']); return a; })() },
+      { t: { en: 'Fashion films', fr: 'Films de mode' }, videos: [['afc-film-1', 't'], ['afc-film-2', 't'], ['afc-film-3', 't']] }
+    ]
+  },
+  {
+    id: 'les-montagnes', cover: 'covers/les-montagnes.jpg', title: 'Les Montagnes',
+    tag: { en: 'Social media · Video', fr: 'Réseaux sociaux · Vidéo' },
+    short: { en: 'Monthly content for a restaurant & café.', fr: 'Contenu mensuel pour un restaurant & café.' },
+    intro: { en: 'Monthly content for a restaurant and café with a kids’ play area on the Azrou–Meknès road. Beige, gold and olive green with a mountain mark: welcome posters, menu posts and short videos of the kitchen and the cocktails.',
+             fr: 'Contenu mensuel pour un restaurant-café avec espace enfants sur la route Azrou–Meknès. Beige, or et vert olive avec une montagne en signature : affiches d’accueil, posts menu et courtes vidéos de la cuisine et des cocktails.' },
+    meta: { client: 'Les Montagnes', role: { en: 'Social media designer & editor', fr: 'Designer social media & monteur' }, year: '2026', deliv: { en: 'Posters, posts, videos', fr: 'Affiches, posts, vidéos' } },
+    groups: [
+      { t: { en: 'Posters', fr: 'Affiches' }, cols: 2, imgs: [['work/montagnes-chez-nous.jpg', 'Bienvenue chez nous'], ['work/montagnes-pizza.jpg', 'Fraîchement sorti du four']] },
+      { t: { en: 'Videos', fr: 'Vidéos' }, videos: [['montagnes-01', 'f'], ['montagnes-02', 't'], ['montagnes-03', 'e']] }
+    ]
+  },
+  {
+    id: 'neostreet', cover: 'covers/neostreet.jpg', title: 'NeoStreet',
+    tag: { en: 'Own brand · Streetwear', fr: 'Ma marque · Streetwear' },
+    short: { en: 'My own streetwear label.', fr: 'Ma propre marque de streetwear.' },
+    intro: { en: 'NeoStreet is my own streetwear label. I created the identity — designed to stand out, built to be different — and I run the Instagram grid and the product posts, each one designed to drive orders.',
+             fr: 'NeoStreet est ma propre marque de streetwear. J’ai créé l’identité — conçue pour se démarquer, pensée pour être différente — et je gère le feed Instagram et les posts produits, chacun pensé pour générer des commandes.' },
+    /* no project page: the card opens Instagram directly */
+    external: 'https://instagram.com/neostreet__',
+    groups: []
+  },
+  {
+    id: 'zn9a', cover: 'covers/zn9a.jpg', title: 'Zn9a Studio',
+    tag: { en: 'Clothing brand · Logo & branding', fr: 'Marque de vêtements · Logo & branding' },
+    short: { en: 'Logo and identity for a clothing brand.', fr: 'Logo et identité d’une marque de vêtements.' },
+    intro: { en: 'Logo design and branding for Zn9a, a clothing brand with a raw urban attitude. A bold wordmark, a stacked version for labels and a monochrome system that works on fabric, tags and social media.',
+             fr: 'Logo et branding pour Zn9a, une marque de vêtements à l’attitude urbaine et brute. Un logotype fort, une version empilée pour les étiquettes et un système monochrome qui fonctionne sur le textile, les étiquettes et les réseaux.' },
+    meta: { client: 'Zn9a Studio', role: { en: 'Brand designer', fr: 'Designer de marque' }, year: '2026', deliv: { en: 'Logo, variations, mockups', fr: 'Logo, déclinaisons, mockups' } },
+    groups: []
+  },
+  {
+    id: 'fast-go', cover: 'covers/fast-go.jpg', title: 'Fast Go Delivery',
+    tag: { en: 'Branding · Delivery', fr: 'Branding · Livraison' },
+    short: { en: 'A fast, friendly identity for a delivery service.', fr: 'Une identité rapide et sympathique pour un service de livraison.' },
+    intro: { en: 'Brand identity for Fast Go Delivery — “On time, every time”. A rider and a clock merged into one dynamic mark, a warm orange and purple palette, and a full guideline covering typography, colors, packaging, uniforms and social media.',
+             fr: 'Identité visuelle de Fast Go Delivery — « On time, every time ». Un livreur et une horloge réunis dans un logo dynamique, une palette orange et violet, et une charte complète : typographie, couleurs, packaging, tenues et réseaux sociaux.' },
+    meta: { client: 'Fast Go Delivery', role: { en: 'Brand designer', fr: 'Designer de marque' }, year: '2026', deliv: { en: 'Logo, guidelines, mockups, posts', fr: 'Logo, charte, mockups, posts' } },
+    groups: [
+      { t: { en: 'Logo', fr: 'Logo' }, cols: 3, logos: true, imgs: [['logos/fast-go.png', 'Fast Go Delivery']] },
+      { t: { en: 'Brand guidelines', fr: 'Charte graphique' }, cols: 1, narrow: true, imgs: [['guides/guidelines-fast-go.jpg', 'Fast Go Delivery · Guidelines']] }
+    ]
+  },
+  {
+    id: 'gaming-school', cover: 'covers/gaming-school.jpg', title: 'Gaming School',
+    tag: { en: 'Branding · Education', fr: 'Branding · Éducation' },
+    short: { en: 'Identity for a platform mixing gaming and learning.', fr: 'Identité d’une plateforme entre gaming et apprentissage.' },
+    intro: { en: 'Brand identity for an educational platform that bridges gaming and academic excellence. The logo joins a classical building, a game controller and a graduation cap; the system runs from guidelines to stationery, signage and merchandise.',
+             fr: 'Identité d’une plateforme éducative qui relie le gaming et l’excellence académique. Le logo réunit un bâtiment classique, une manette et une toque de diplômé ; le système va de la charte à la papeterie, la signalétique et le merchandising.' },
+    meta: { client: 'Gaming School', role: { en: 'Brand designer', fr: 'Designer de marque' }, year: '2026', deliv: { en: 'Logo, guidelines, mockups', fr: 'Logo, charte, mockups' } },
+    groups: [
+      { t: { en: 'Logo', fr: 'Logo' }, cols: 3, logos: true, imgs: [['logos/afc.png', 'Gaming School']] },
+      { t: { en: 'Brand guidelines', fr: 'Charte graphique' }, cols: 1, narrow: true, imgs: [['guides/guidelines-gaming-school.jpg', 'Gaming School · Guidelines']] }
+    ]
+  }
+];
+
+/* ---------- "More posters" section (main page) ----------
+   c: editorial | concept     wide: true for landscape posters */
+var POSTERS = [
+  { f: 'afl-beyond-the-rhythm.jpg', t: 'Beyond the Rhythm · Roots of Morocco', c: 'editorial' },
+  { f: 'afl-fez.jpg', t: 'FEZ · Rooted in History', c: 'editorial' },
+  { f: 'afl-language-of-structure.jpg', t: 'The Language of Structure · Mostakbal', c: 'editorial' },
+  { f: 'afl-dostoevsky.jpg', t: 'Fyodor Dostoevsky', c: 'editorial' },
+  { f: 'simple-bank-landscape.jpg', t: 'Simple · Neobank (concept)', c: 'concept', wide: true },
+  { f: 'afl-roots-of-identity.jpg', t: 'جذور الهوية · Roots of identity', c: 'editorial' },
+  { f: 'afl-yamal.jpg', t: 'Lamine Yamal', c: 'editorial' },
+  { f: 'afl-august.jpg', t: 'Welcome to August', c: 'editorial' },
+  { f: 'afl-tajine.jpg', t: 'Tajine · شحال من نكهة', c: 'editorial' },
+  { f: 'simple-bank.jpg', t: 'Simple · Neobank (concept)', c: 'concept' },
+  { f: 'school-of-the-future.jpg', t: 'School of the Future', c: 'concept' },
+  { f: 'afl-darwish.jpg', t: 'Mahmoud Darwish', c: 'editorial', wide: true },
+  { f: 'afl-every-child.jpg', t: 'كل طفل عندو فكرة', c: 'editorial' },
+  { f: 'afl-change.jpg', t: 'كيف تبدأ التغيير؟', c: 'editorial' },
+  { f: 'afl-discovery.jpg', t: 'An Endless Journey of Discovery', c: 'editorial' },
+  { f: 'afl-germany-history.jpg', t: 'طريق ألمانيا إلى الهاوية · History', c: 'editorial' },
+  { f: 'vision-landscape.jpg', t: 'صحة عينيك · Eye care (concept)', c: 'concept', wide: true }
+];
+
+/* ---------- Videos ----------  r = ratio, s = size on the main page */
+var VIDEOS = {
+  'aui-open-doors-landscape': { t: 'Open Doors · Main film', d: 'Al Akhawayn · 16:9', r: '16/9', s: 'f' },
+  'aui-open-doors-story': { t: 'Open Doors · Story', d: 'Al Akhawayn · 9:16', r: '9/16', s: 't' },
+  'aui-morocco-canada': { t: 'Morocco vs Canada', d: 'Al Akhawayn · 9:16', r: '9/16', s: 't' },
+  'montagnes-02': { t: 'Pizza in the making', d: 'Les Montagnes · 9:16', r: '9/16', s: 't' },
+  'aui-open-doors-portrait': { t: 'Open Doors · Post', d: 'Al Akhawayn · 4:5', r: '4/5', s: 's' },
+  'aui-throne-day': { t: 'Throne Day', d: 'Al Akhawayn · 4:5', r: '4/5', s: 's' },
+  'aui-throne-day-2': { t: 'Throne Day · Gold', d: 'Al Akhawayn · 4:5', r: '4/5', s: 's' },
+  'afl-germany-history': { t: 'Germany’s road to defeat', d: 'Editorial · motion poster', r: '1/1', s: 's' },
+  'montagnes-01': { t: 'Cocktails & kitchen', d: 'Les Montagnes · 16:9', r: '16/9', s: 'w' },
+  'montagnes-03': { t: 'Cocktails', d: 'Les Montagnes · 16:9', r: '16/9', s: 'w' },
+  'afc-film-1': { t: 'AFC · Film 01', d: 'AI fashion film · 1:1', r: '1/1', s: 't' },
+  'afc-film-2': { t: 'AFC · Film 02', d: 'AI fashion film · 1:1', r: '1/1', s: 't' },
+  'afc-film-3': { t: 'AFC · Film 03', d: 'AI fashion film · 1:1', r: '1/1', s: 't' }
+};
+var MAIN_REEL = ['aui-open-doors-landscape', 'aui-open-doors-story', 'aui-morocco-canada', 'montagnes-02', 'aui-open-doors-portrait', 'aui-throne-day', 'aui-throne-day-2', 'afl-germany-history', 'montagnes-01', 'montagnes-03'];
+
+var LOGOS = [
+  { f: 'hina-sushi.png', t: 'Hina Sushi', k: { en: 'Restaurant', fr: 'Restaurant' }, c: '#000000' },
+  { f: 'neostreet.png', t: 'NeoStreet', k: { en: 'Streetwear', fr: 'Streetwear' }, c: '#FFFFFF' },
+  { f: 'afc.png', t: 'Gaming School', k: { en: 'Education', fr: 'Éducation' }, c: '#FFFFFF' },
+  { f: 'fast-go.png', t: 'Fast Go Delivery', k: { en: 'Delivery', fr: 'Livraison' }, c: '#FCEEDB' },
+  { f: 'berbere.png', t: 'Berbère', k: { en: 'Restaurant', fr: 'Restaurant' }, c: '#FFFFFF' },
+  { f: 'mini-puzzle.png', t: 'Mini Puzzle', k: { en: 'Kids brand', fr: 'Marque enfants' }, c: '#E6E7E8' }
+];
+var ZN9A_LOGO = { t: 'Zn9a Studio', k: { en: 'Clothing', fr: 'Vêtements' } };
+
+var GUIDES = [
+  { f: 'hina-sushi-board.jpg', t: 'Hina Sushi' },
+  { f: 'guidelines-berbere.jpg', t: 'Berbère' },
+  { f: 'guidelines-gaming-school.jpg', t: 'Gaming School' },
+  { f: 'guidelines-mini-puzzle.jpg', t: 'Mini Puzzle' },
+  { f: 'guidelines-fast-go.jpg', t: 'Fast Go Delivery' }
+];
+
+/* ---------- Interface text (EN / FR) ---------- */
+var I18N = {
+  en: {},
+  fr: {
+    'nav.work': 'Projets', 'nav.posters': 'Affiches', 'nav.motion': 'Motion', 'nav.identity': 'Identité', 'nav.about': 'À propos', 'nav.contact': 'Contact',
+    'hero.available': 'Disponible en freelance &amp; CDI', 'hero.role': 'Graphiste &amp; Monteur vidéo',
+    'hero.lead': 'Designer créatif spécialisé en identité visuelle, branding, contenu digital et motion design — je transforme les idées en visuels qui arrêtent le regard.',
+    'hero.intern': 'Stagiaire designer @ <b>Al Akhawayn University</b>', 'hero.cta1': 'Voir mon travail', 'hero.cta2': 'Discutons', 'hero.badge': 'Designer · Monteur',
+    'f.based': 'Basé à', 'f.intern': 'Stage', 'f.langs': 'Langues', 'f.langsv': 'Arabe, anglais, français, allemand', 'f.tools': 'Outils',
+    'clients.title': 'Marques &amp; institutions pour lesquelles j’ai travaillé',
+    'st.projects': 'Projets présentés', 'st.posters': 'Affiches réalisées', 'st.videos': 'Vidéos &amp; motion', 'st.logos': 'Identités de marque',
+    'work.title': 'Projets sélectionnés', 'work.sub': 'Chaque projet s’ouvre sur sa propre page avec tous les détails.',
+    'posters.title': 'Autres affiches', 'posters.sub': 'Séries éditoriales et pubs concept. Cliquez sur une affiche pour l’agrandir.',
+    'motion.title': 'Motion &amp; vidéo', 'motion.sub': 'After Effects &amp; Premiere Pro. Cliquez sur une vidéo pour la lancer.',
+    'id.title': 'Logos &amp; identité', 'id.sub': 'Les logos que j’ai créés et les chartes graphiques qui les accompagnent.', 'id.guides': 'Chartes graphiques',
+    'pr.title': 'Ma méthode', 'pr.sub': 'Un process clair, de votre brief aux fichiers finaux.',
+    'pr.1t': 'Brief', 'pr.1': 'On parle de votre marque, de votre public et de votre objectif.',
+    'pr.2t': 'Concept', 'pr.2': 'Recherche, moodboard et une direction créative claire.',
+    'pr.3t': 'Design', 'pr.3': 'Visuels, animation et retours jusqu’au bon résultat.',
+    'pr.4t': 'Livraison', 'pr.4': 'Fichiers finaux prêts pour l’impression, les réseaux et le web.',
+    'ab.title': 'À propos &amp; services', 'ab.big': 'Graphiste et monteur vidéo attentif à chaque détail.',
+    'ab.p1': 'Je suis passionné par la transformation d’idées en expériences visuelles fortes, avec créativité, précision et souci du détail. Pendant mon stage à l’<strong>Université Al Akhawayn</strong>, j’ai conçu les campagnes du campus — Open Doors, fêtes nationales, événements et forums — en print, réseaux sociaux et motion.',
+    'ab.p2': 'Je travaille aussi avec des restaurants, des cafés et des marques de mode, et je gère ma propre marque de streetwear, <strong>NeoStreet</strong>.',
+    'ab.tools': 'Outils', 'ab.langs': 'Langues', 'l.ar': 'Arabe', 'l.en': 'Anglais', 'l.fr': 'Français', 'l.de': 'Allemand',
+    'sv.1': 'Identité de marque', 'sv.1d': 'Logos, chartes, papeterie', 'sv.2': 'Digital &amp; réseaux sociaux', 'sv.2d': 'Feeds, posts, stories, campagnes',
+    'sv.3': 'Print &amp; édition', 'sv.3d': 'Affiches, menus, invitations', 'sv.4': 'Vidéo &amp; motion design', 'sv.4d': 'Affiches animées, reels, pubs',
+    'sv.5': 'Direction artistique', 'sv.5d': 'Du concept à la livraison', 'sv.6': 'Retouche photo', 'sv.6d': 'Retouche &amp; photomontage',
+    'ct.open': 'Ouvert aux nouveaux projets &amp; postes', 'ct.title': 'Une marque<br>à <em>construire ?</em>',
+    'ct.phone': 'Téléphone', 'ct.copy': 'Copier', 'ct.mail': 'M’envoyer un email',
+    'foot.role': 'Graphiste &amp; Monteur vidéo · Azrou, Maroc', 'foot.top': 'Haut de page ↑',
+    'cs.back': 'Tous les projets'
+  }
+};
+var UI = {
+  en: { view: 'View project', all: 'All', editorial: 'Editorial series', concept: 'Concept ads', client: 'Client', role: 'Role', year: 'Year', deliv: 'Deliverables', next: 'Next project', video: 'Video', copied: 'Copied ✓', fail: 'Copy failed', of: 'of', feat: 'Featured experience · Internship', case: 'View the case study' },
+  fr: { view: 'Voir le projet', all: 'Tout', editorial: 'Séries éditoriales', concept: 'Pubs concept', client: 'Client', role: 'Rôle', year: 'Année', deliv: 'Livrables', next: 'Projet suivant', video: 'Vidéo', copied: 'Copié ✓', fail: 'Échec', of: 'sur', feat: 'Expérience phare · Stage', case: 'Voir l’étude de cas' }
+};
+
+/* =========================================================
+   HELPERS
+   ========================================================= */
+var root = document.documentElement;
+var lang = root.lang === 'fr' ? 'fr' : 'en';
+function tr(v) { return v == null ? '' : (typeof v === 'string' ? v : (v[lang] || v.en)); }
+function u(k) { return UI[lang][k]; }
+function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+function $(id) { return document.getElementById(id); }
+
+/* =========================================================
+   RENDER — main page
+   ========================================================= */
+function renderClients() {
+  var html = CLIENTS.map(function (c) { return '<span>' + esc(c) + '</span>'; }).join('');
+  $('clients').innerHTML = html + html;
+}
+
+function pages() { return PROJECTS.filter(function (p) { return !p.external; }); }
+
+function renderFeatured() {
+  var p = PROJECTS.filter(function (x) { return x.featured; })[0]; if (!p) return;
+  $('featured').innerHTML =
+    '<div class="ft-text">' +
+      '<p class="ft-kicker"><img src="' + A + 'logos/al-akhawayn.png" alt="" class="ft-logo">' + u('feat') + '</p>' +
+      '<h2 class="ft-title">' + esc(p.title) + '</h2>' +
+      '<p class="ft-role">' + esc(tr(p.meta.role)) + ' · Ifrane</p>' +
+      '<p class="ft-intro">' + esc(tr(p.intro)) + '</p>' +
+      '<dl class="ft-nums">' + p.numbers.map(function (n) { return '<div><dt>' + esc(n[0]) + '</dt><dd>' + esc(tr(n[1])) + '</dd></div>'; }).join('') + '</dl>' +
+      '<ul class="ft-camps">' + p.campaigns.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' +
+      '<a class="btn ft-btn" href="#project/' + p.id + '">' + u('case') + ' →</a>' +
+    '</div>' +
+    '<a class="ft-img" href="#project/' + p.id + '" aria-label="' + esc(p.title) + '"><img src="' + A + p.cover + '" alt="' + esc(p.title) + '" loading="lazy" width="1410" height="1057"></a>';
+}
+
+function renderProjects() {
+  $('projects').innerHTML = PROJECTS.map(function (p, i) {
+    var href = p.external ? p.external + '" target="_blank" rel="noopener' : '#project/' + p.id;
+    return '<a class="project" href="' + href + '" data-rv>' +
+      '<div class="p-img"><img src="' + A + p.cover + '" alt="' + esc(p.title) + '" loading="lazy" width="1410" height="1057"><span class="p-open">' + (p.external ? 'Instagram ↗' : u('view') + ' →') + '</span></div>' +
+      '<div class="p-meta"><span class="p-num">' + (i < 9 ? '0' : '') + (i + 1) + '</span><span class="p-tag">' + esc(tr(p.tag)) + '</span>' +
+      '<h3>' + esc(p.title) + '</h3><p>' + esc(tr(p.short)) + '</p></div></a>';
+  }).join('');
+}
+
+var curFilter = 'all';
+function renderPosters() {
+  var cats = ['all', 'editorial', 'concept'];
+  $('filters').innerHTML = cats.map(function (c) {
+    var n = c === 'all' ? POSTERS.length : POSTERS.filter(function (p) { return p.c === c; }).length;
+    return '<button type="button" data-f="' + c + '" aria-pressed="' + (c === curFilter) + '">' + u(c) + '<sup>' + n + '</sup></button>';
+  }).join('');
+  $('wall').innerHTML = POSTERS.map(function (p, i) {
+    var hide = curFilter !== 'all' && p.c !== curFilter;
+    return '<figure class="tile' + (p.wide ? ' wide' : '') + (hide ? ' hide' : '') + '" data-i="' + i + '" data-cat="' + p.c + '" tabindex="0" role="button" aria-label="' + esc(p.t) + '">' +
+      '<img src="' + A + 'work/' + p.f + '" alt="' + esc(p.t) + '" loading="lazy" decoding="async"><figcaption>' + esc(p.t) + '</figcaption></figure>';
+  }).join('');
+}
+function setFilter(id) {
+  curFilter = id;
+  $('filters').querySelectorAll('button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.f === id ? 'true' : 'false'); });
+  $('wall').querySelectorAll('.tile').forEach(function (t) {
+    var show = id === 'all' || t.dataset.cat === id;
+    t.classList.toggle('hide', !show);
+    if (show) { t.classList.remove('pop'); void t.offsetWidth; t.classList.add('pop'); }
+  });
+}
+
+function clipHTML(key, size) {
+  var v = VIDEOS[key];
+  return '<figure class="clip ' + size + '" data-rv><div class="screen" style="aspect-ratio:' + v.r + '" tabindex="0" role="button" aria-label="Play ' + esc(v.t) + '" data-src="' + A + 'video/' + key + '.mp4">' +
+    '<img src="' + A + 'video/' + key + '.jpg" alt="" loading="lazy"><span class="lbl">' + u('video') + '</span><span class="play"></span></div>' +
+    '<figcaption><b>' + esc(v.t) + '</b><span>' + esc(v.d) + '</span></figcaption></figure>';
+}
+function renderReel() { $('reel').innerHTML = MAIN_REEL.map(function (k) { return clipHTML(k, VIDEOS[k].s); }).join(''); }
+
+function renderIdentity() {
+  var tiles = LOGOS.map(function (l) {
+    return '<figure class="logo-tile" data-rv><div class="mark" style="--c:' + l.c + '"><img src="' + A + 'logos/' + l.f + '" alt="' + esc(l.t) + ' logo" loading="lazy"></div><figcaption><b>' + esc(l.t) + '</b><span>' + esc(tr(l.k)) + '</span></figcaption></figure>';
+  });
+  tiles.push('<figure class="logo-tile" data-rv><a class="mark" href="#project/zn9a" style="--c:#0B0B0C;color:#fff;text-decoration:none"><span style="font:800 clamp(28px,4vw,46px)/1 var(--display);letter-spacing:.02em">ZN9A<sup style="font-size:.4em">®</sup></span></a><figcaption><b>' + ZN9A_LOGO.t + '</b><span>' + esc(tr(ZN9A_LOGO.k)) + '</span></figcaption></figure>');
+  tiles.push('<figure class="logo-tile" data-rv><a class="mark" href="#project/afc" style="--c:#0B0B0C;color:#fff;text-decoration:none"><span style="font:400 clamp(34px,5vw,60px)/1 Georgia,serif;letter-spacing:.04em">AFC</span></a><figcaption><b>AFC</b><span>' + (lang === 'fr' ? 'Mode' : 'Fashion') + '</span></figcaption></figure>');
+  $('logoGrid').innerHTML = tiles.join('');
+  $('guides').innerHTML = GUIDES.map(function (g, i) {
+    return '<figure class="guide" data-i="' + i + '" data-rv tabindex="0" role="button" aria-label="' + esc(g.t) + '"><div class="g-img"><img src="' + A + 'guides/' + g.f + '" alt="' + esc(g.t) + ' guidelines" loading="lazy"></div><figcaption>' + esc(g.t) + '</figcaption></figure>';
+  }).join('');
+}
+
+function renderStats() {
+  var posters = POSTERS.length;
+  PROJECTS.forEach(function (p) { p.groups.forEach(function (g) { if (g.imgs && !g.logos && !g.narrow) posters += g.imgs.length; }); });
+  $('stProjects').textContent = PROJECTS.length;
+  $('stPosters').textContent = posters + '+';
+  $('stVideos').textContent = Object.keys(VIDEOS).length;
+  $('stLogos').textContent = LOGOS.length + 2;
+}
+
+function applyI18n() {
+  root.lang = lang;
+  document.querySelectorAll('[data-i18n]').forEach(function (el) {
+    if (!el.dataset.en) el.dataset.en = el.innerHTML;
+    var v = lang === 'fr' ? I18N.fr[el.dataset.i18n] : null;
+    el.innerHTML = v || el.dataset.en;
+  });
+  $('lang').textContent = lang === 'fr' ? 'EN' : 'FR';
+}
+
+function renderAll() {
+  applyI18n(); renderClients(); renderFeatured(); renderProjects(); renderPosters(); renderReel(); renderIdentity(); renderStats();
+  observeReveal();
+  if (caseOpen) openCase(caseOpen, true);
+}
+
+/* =========================================================
+   PROJECT PAGE
+   ========================================================= */
+var caseView = $('caseView'), caseBody = $('caseBody'), caseOpen = null, caseImgs = [];
+function openCase(id, keepScroll) {
+  var list = pages();
+  var i = list.findIndex(function (p) { return p.id === id; });
+  if (i < 0) return;
+  var p = list[i], next = list[(i + 1) % list.length], m = p.meta;
+  caseImgs = [{ src: A + p.cover, t: p.title }];
+  var h = '<p class="cs-tag">' + esc(tr(p.tag)) + '</p><h1 class="cs-title">' + esc(p.title) + '</h1><p class="cs-intro">' + esc(tr(p.intro)) + '</p>' +
+    (p.link ? '<div class="cs-links"><a class="btn" href="' + p.link[1] + '" target="_blank" rel="noopener">' + esc(p.link[0]) + '</a></div>' : '') +
+    '<dl class="cs-meta"><div><dt>' + u('client') + '</dt><dd>' + esc(tr(m.client)) + '</dd></div><div><dt>' + u('role') + '</dt><dd>' + esc(tr(m.role)) + '</dd></div>' +
+    '<div><dt>' + u('year') + '</dt><dd>' + esc(m.year) + '</dd></div><div><dt>' + u('deliv') + '</dt><dd>' + esc(tr(m.deliv)) + '</dd></div></dl>' +
+    '<figure class="cs-cover" data-ci="0"><img src="' + A + p.cover + '" alt="' + esc(p.title) + '"></figure>';
+  if (p.numbers) h += '<dl class="cs-nums">' + p.numbers.map(function (n) { return '<div><dt>' + esc(n[0]) + '</dt><dd>' + esc(tr(n[1])) + '</dd></div>'; }).join('') + '</dl>';
+  if (p.story) h += '<div class="cs-story">' + p.story.map(function (s) { return '<div><h3>' + esc(tr(s.t)) + '</h3><p>' + esc(tr(s.p)) + '</p></div>'; }).join('') + '</div>';
+  p.groups.forEach(function (g) {
+    h += '<section class="cs-group"><h3>' + esc(tr(g.t)) + '</h3>' + (g.note ? '<p class="cs-note">' + esc(tr(g.note)) + '</p>' : '<p class="cs-note"></p>');
+    if (g.imgs) {
+      h += '<div class="cs-grid' + (g.logos ? ' logos-v' : '') + (g.even ? ' even' : '') + '" style="--cols:' + (g.cols || 3) + (g.narrow ? ';max-width:760px' : '') + '">';
+      g.imgs.forEach(function (im) {
+        var k = caseImgs.length; caseImgs.push({ src: A + im[0], t: im[1], tall: !!g.narrow });
+        h += '<figure data-ci="' + k + '"' + (g.fill ? ' class="fill"' : '') + '><img src="' + A + im[0] + '" alt="' + esc(im[1]) + '" loading="lazy"></figure>';
+      });
+      h += '</div>';
+    }
+    if (g.videos) {
+      h += '<div class="cs-reel">' + g.videos.map(function (v) { return clipHTML(v[0], v[1]); }).join('') + '</div>';
+    }
+    h += '</section>';
+  });
+  h += '<button class="cs-next" type="button" data-next="' + next.id + '"><span>' + u('next') + ' →</span><b>' + esc(next.title) + '</b></button>';
+  caseBody.innerHTML = h;
+  caseBody.querySelectorAll('[data-rv]').forEach(function (e) { e.removeAttribute('data-rv'); });
+  $('caseCount').textContent = (i + 1) + ' ' + u('of') + ' ' + list.length;
+  if (!keepScroll) caseView.scrollTop = 0;
+  caseOpen = id;
+  caseView.classList.add('open'); caseView.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked');
+  document.title = p.title + ' — Imad El Ouafi';
+  if (!keepScroll) $('caseClose').focus({ preventScroll: true });
+}
+function closeCase() {
+  caseOpen = null;
+  caseView.classList.remove('open'); caseView.setAttribute('aria-hidden', 'true'); document.body.classList.remove('locked');
+  caseView.querySelectorAll('video').forEach(function (v) { v.pause(); });
+  document.title = 'Imad El Ouafi — Graphic Designer & Video Editor';
+}
+function route() {
+  var m = location.hash.match(/^#project\/([\w-]+)/);
+  if (m) openCase(m[1]); else if (caseOpen) closeCase();
+}
+window.addEventListener('hashchange', route);
+$('caseClose').addEventListener('click', function () {
+  history.pushState('', document.title, location.pathname + location.search + '#work');
+  closeCase();
+  $('work').scrollIntoView({ behavior: 'instant' });
+});
+caseBody.addEventListener('click', function (e) {
+  var n = e.target.closest('.cs-next'); if (n) { location.hash = 'project/' + n.dataset.next; return; }
+  var f = e.target.closest('[data-ci]'); if (f) openLB(caseImgs, +f.dataset.ci);
+});
+
+/* =========================================================
+   VIDEO
+   ========================================================= */
+function playClip(s) {
+  if (s.classList.contains('playing')) return;
+  var vid = document.createElement('video');
+  vid.src = s.dataset.src; vid.controls = true; vid.playsInline = true; vid.preload = 'auto';
+  s.appendChild(vid); s.classList.add('playing');
+  vid.play().catch(function () {});
+  vid.addEventListener('play', function () { document.querySelectorAll('.screen video').forEach(function (o) { if (o !== vid) o.pause(); }); });
+}
+document.addEventListener('click', function (e) { var s = e.target.closest && e.target.closest('.screen'); if (s) playClip(s); });
+
+/* =========================================================
+   LIGHTBOX
+   ========================================================= */
+var lb = $('lb'), lbImg = lb.querySelector('img'), lbCap = lb.querySelector('figcaption');
+var list = [], cur = 0, lastFocus = null;
+function show(k) {
+  cur = (k + list.length) % list.length;
+  var it = list[cur];
+  lbImg.src = it.src; lbImg.alt = it.t;
+  lbCap.textContent = it.t + (list.length > 1 ? '  ·  ' + (cur + 1) + ' / ' + list.length : '');
+  lb.classList.toggle('tall', !!it.tall); lb.scrollTop = 0;
+  var multi = list.length > 1;
+  lb.querySelector('.lb-p').hidden = !multi; lb.querySelector('.lb-n').hidden = !multi;
+}
+function openLB(items, k) {
+  lastFocus = document.activeElement; list = items; show(k);
+  lb.classList.add('open'); lb.setAttribute('aria-hidden', 'false'); document.body.classList.add('locked');
+  lb.querySelector('.lb-x').focus();
+}
+function closeLB() {
+  lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true');
+  if (!caseOpen) document.body.classList.remove('locked');
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+$('wall').addEventListener('click', function (e) {
+  var t = e.target.closest('.tile'); if (!t) return;
+  var vis = [].slice.call($('wall').querySelectorAll('.tile:not(.hide)'));
+  openLB(vis.map(function (x) { var p = POSTERS[x.dataset.i]; return { src: A + 'work/' + p.f, t: p.t }; }), vis.indexOf(t));
+});
+$('filters').addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) setFilter(b.dataset.f); });
+$('guides').addEventListener('click', function (e) {
+  var g = e.target.closest('.guide'); if (!g) return;
+  openLB(GUIDES.map(function (x) { return { src: A + 'guides/' + x.f, t: x.t, tall: true }; }), +g.dataset.i);
+});
+lb.querySelector('.lb-x').addEventListener('click', closeLB);
+lb.querySelector('.lb-p').addEventListener('click', function () { show(cur - 1); });
+lb.querySelector('.lb-n').addEventListener('click', function () { show(cur + 1); });
+lb.addEventListener('click', function (e) { if (e.target === lb || e.target.tagName === 'FIGURE') closeLB(); });
+var sx = 0;
+lb.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; }, { passive: true });
+lb.addEventListener('touchend', function (e) { var dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 50 && list.length > 1) show(cur + (dx < 0 ? 1 : -1)); });
+
+document.addEventListener('keydown', function (e) {
+  if (lb.classList.contains('open')) {
+    if (e.key === 'Escape') closeLB();
+    else if (e.key === 'ArrowRight') show(cur + 1);
+    else if (e.key === 'ArrowLeft') show(cur - 1);
+    return;
+  }
+  if (caseOpen && e.key === 'Escape') { $('caseClose').click(); return; }
+  if (e.key !== 'Enter' && e.key !== ' ') return;
+  var t = e.target.closest && e.target.closest('.tile, .guide, .screen, [data-ci]');
+  if (!t) return;
+  e.preventDefault(); t.click();
+});
+
+/* =========================================================
+   HERO — mouse animation
+   ========================================================= */
+(function () {
+  var hero = $('hero');
+  if (!matchMedia('(hover:hover) and (pointer:fine)').matches || matchMedia('(prefers-reduced-motion:reduce)').matches) return;
+  var raf = 0, tx = 0, ty = 0;
+  hero.addEventListener('mousemove', function (e) {
+    var r = hero.getBoundingClientRect();
+    tx = ((e.clientX - r.left) / r.width - .5) * 2;
+    ty = ((e.clientY - r.top) / r.height - .5) * 2;
+    if (!raf) raf = requestAnimationFrame(function () { hero.style.setProperty('--mx', tx.toFixed(3)); hero.style.setProperty('--my', ty.toFixed(3)); raf = 0; });
+  });
+  hero.addEventListener('mouseleave', function () { hero.style.setProperty('--mx', 0); hero.style.setProperty('--my', 0); });
+})();
+
+/* =========================================================
+   UI: theme, language, menu, copy, progress, reveal, nav
+   ========================================================= */
+$('theme').addEventListener('click', function () {
+  var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  root.dataset.theme = next; localStorage.setItem('theme', next);
+});
+$('lang').addEventListener('click', function () {
+  lang = lang === 'fr' ? 'en' : 'fr'; localStorage.setItem('lang', lang); renderAll();
+});
+var burger = $('burger'), nav = $('nav');
+burger.addEventListener('click', function () { var o = nav.classList.toggle('open'); burger.setAttribute('aria-expanded', o); });
+nav.addEventListener('click', function (e) { if (e.target.tagName === 'A') { nav.classList.remove('open'); burger.setAttribute('aria-expanded', 'false'); } });
+
+document.querySelectorAll('.copy').forEach(function (b) {
+  b.addEventListener('click', function () {
+    var old = b.innerHTML;
+    function done(t) { b.textContent = t; setTimeout(function () { b.innerHTML = old; }, 1400); }
+    if (navigator.clipboard) navigator.clipboard.writeText(b.dataset.t).then(function () { done(u('copied')); }, function () { done(u('fail')); });
+    else done(u('fail'));
+  });
+});
+$('year').textContent = new Date().getFullYear();
+
+var bar = $('progress');
+function tick() { var h = root.scrollHeight - innerHeight; bar.style.transform = 'scaleX(' + (h > 0 ? Math.min(1, scrollY / h) : 0) + ')'; }
+addEventListener('scroll', tick, { passive: true }); addEventListener('resize', tick); tick();
+
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+  es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+}, { threshold: .06, rootMargin: '0px 0px -5% 0px' }) : null;
+function observeReveal() {
+  var els = document.querySelectorAll('main .sec-head, main [data-rv], .process li, .services li, .about-text, .reach > div, .stats > div, .huge');
+  els.forEach(function (e) {
+    if (e.classList.contains('in')) return;
+    e.setAttribute('data-rv', '');
+    if (!io) { e.classList.add('in'); return; }
+    var i = e.parentNode ? [].indexOf.call(e.parentNode.children, e) : 0;
+    e.style.setProperty('--d', (i % 4) * 80 + 'ms');
+    io.observe(e);
+  });
+}
+
+if ('IntersectionObserver' in window) {
+  var links = {};
+  nav.querySelectorAll('a').forEach(function (a) { links[a.getAttribute('href').slice(1)] = a; });
+  var so = new IntersectionObserver(function (es) {
+    es.forEach(function (x) {
+      if (!x.isIntersecting) return;
+      for (var k in links) links[k].classList.remove('active');
+      if (links[x.target.id]) links[x.target.id].classList.add('active');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  document.querySelectorAll('main section[id]').forEach(function (s) { so.observe(s); });
+}
+
+renderAll();
+route();
