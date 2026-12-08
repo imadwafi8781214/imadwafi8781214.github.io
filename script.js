@@ -171,7 +171,7 @@ var VIDEOS = {
    cuts = the pieces of the raw clip kept in the edit, in frames [start, end) at fps — lets the raw follow the edit. */
 var BEFORE_AFTER = [
   {
-    id: 'twins', title: 'Twins', r: '9/16', fps: 25,
+    id: 'twins', title: 'Twins', r: '9/16', fps: 25, v: '-v2',
     tag: { en: 'Talking-head reel · After Effects', fr: 'Reel face caméra · After Effects' },
     intro: { en: 'A raw phone clip turned into a reel that holds attention: tighter pacing, animated Arabic captions, depth and a branded finish.',
              fr: 'Un clip brut filmé au téléphone transformé en reel qui retient l’attention : rythme resserré, sous-titres arabes animés, profondeur et une fin signée.' },
@@ -490,7 +490,7 @@ function renderBA() {
       '<div class="ba-stage">' +
         '<figure class="ba-side"><span class="ba-tag">' + u('before') + ' · ' + u('raw') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-b" muted playsinline preload="metadata" poster="' + v + '-before.jpg" src="' + v + '-before.mp4"></video></div></figure>' +
         '<div class="ba-arrow" aria-hidden="true">→</div>' +
-        '<figure class="ba-side"><span class="ba-tag hot">' + u('after') + ' · ' + u('edit') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-a" playsinline preload="metadata" poster="' + v + '-after.jpg" src="' + v + '-after.mp4"></video><span class="ba-big" aria-hidden="true"></span></div></figure>' +
+        '<figure class="ba-side"><span class="ba-tag hot">' + u('after') + ' · ' + u('edit') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-a" playsinline preload="metadata" poster="' + v + '-after.jpg" src="' + v + '-after' + (b.v || '') + '.mp4"></video><span class="ba-big" aria-hidden="true"></span></div></figure>' +
       '</div>' +
       '<div class="ba-bar"><button type="button" class="ba-play"><i></i><span>' + u('play') + '</span></button>' +
         '<div class="ba-prog" role="slider" aria-label="Seek" tabindex="0"><b></b></div><span class="ba-time">0:00</span>' +
