@@ -171,7 +171,7 @@ var VIDEOS = {
    cuts = the pieces of the raw clip kept in the edit, in frames [start, end) at fps — lets the raw follow the edit. */
 var BEFORE_AFTER = [
   {
-    id: 'twins', title: 'Jamal Twins', r: '9/16', fps: 25,
+    id: 'twins', title: 'Twins', r: '9/16', fps: 25,
     tag: { en: 'Talking-head reel · After Effects', fr: 'Reel face caméra · After Effects' },
     intro: { en: 'A raw phone clip turned into a reel that holds attention: tighter pacing, animated Arabic captions, depth and a branded finish.',
              fr: 'Un clip brut filmé au téléphone transformé en reel qui retient l’attention : rythme resserré, sous-titres arabes animés, profondeur et une fin signée.' },
