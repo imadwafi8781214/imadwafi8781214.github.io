@@ -403,3 +403,49 @@ h2{font:700 clamp(40px,6vw,72px)/1 var(--display);letter-spacing:-.04em;margin:0
   .p-strip::-webkit-scrollbar{display:none}
   .p-th{flex:0 0 31%;scroll-snap-align:start}
 }
+
+/* before / after template */
+.ba-list{display:grid;gap:clamp(56px,7vw,96px);margin-bottom:clamp(64px,8vw,110px)}
+.ba{border:1px solid var(--line);border-radius:28px;padding:clamp(22px,4vw,56px);background:radial-gradient(120% 80% at 50% 0%,rgba(140,144,255,.10),transparent 60%),rgba(255,255,255,.02)}
+.ba-head{text-align:center;max-width:640px;margin:0 auto clamp(26px,3.5vw,44px)}
+.ba-kick{font:500 11px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#C7F23A}
+.ba-head h3{font:800 clamp(34px,5vw,62px)/1 var(--display);letter-spacing:-.035em;margin:14px 0 10px}
+.ba-head p{margin:0;color:var(--muted);font:500 13px/1.4 var(--mono);letter-spacing:.04em;text-transform:uppercase}
+.ba-stage{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:clamp(14px,3vw,44px);max-width:820px;margin-inline:auto}
+.ba-side{margin:0;display:flex;flex-direction:column;gap:12px;min-width:0}
+.ba-tag{align-self:flex-start;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:8px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted)}
+.ba-tag.hot{background:#C7F23A;border-color:#C7F23A;color:#0E1013}
+.ba-screen{position:relative;border-radius:18px;overflow:hidden;background:#000;cursor:pointer;max-height:72vh;box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.ba-side:last-child .ba-screen{outline:2px solid #C7F23A;outline-offset:4px}
+.ba-screen video{width:100%;height:100%;object-fit:cover;display:block}
+.ba-big{position:absolute;left:50%;top:50%;width:74px;height:74px;margin:-37px 0 0 -37px;border-radius:50%;background:rgba(255,255,255,.95);animation:pulse 2.4s infinite;pointer-events:none;transition:opacity .3s}
+.ba-big::after{content:"";position:absolute;left:30px;top:24px;border-left:20px solid #101312;border-block:13px solid transparent}
+.ba.on .ba-big{opacity:0;animation:none}
+.ba-arrow{font:700 clamp(26px,3.5vw,44px)/1 var(--display);color:#C7F23A}
+.ba-bar{display:flex;align-items:center;gap:16px;max-width:820px;margin:clamp(22px,3vw,34px) auto 0}
+.ba-play{display:inline-flex;align-items:center;gap:10px;border:0;border-radius:99px;background:#C7F23A;color:#0E1013;font:600 15px/1 var(--body);padding:14px 22px;cursor:pointer;white-space:nowrap}
+.ba-play i{width:0;height:0;border-left:11px solid currentColor;border-block:7px solid transparent}
+.ba.on .ba-play i{width:11px;height:13px;border:0;border-inline:4px solid currentColor}
+.ba-prog{flex:1;height:6px;border-radius:99px;background:rgba(255,255,255,.14);cursor:pointer;position:relative;overflow:hidden}
+.ba-prog b{position:absolute;inset:0 auto 0 0;width:0;background:#C7F23A;border-radius:inherit}
+.ba-time{font:12px/1 var(--mono);color:var(--muted);min-width:84px;text-align:right}
+.ba-mute{border:1px solid var(--line);background:none;color:inherit;border-radius:99px;padding:11px 14px;font:500 12px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;cursor:pointer}
+.ba-mute em{font-style:normal;color:#C7F23A}
+.ba-sub{max-width:640px;margin:clamp(26px,3vw,36px) auto 0;text-align:center;color:var(--muted);font-size:clamp(16px,1.5vw,18px)}
+.ba-did{max-width:820px;margin:clamp(26px,3vw,40px) auto 0;padding-top:clamp(22px,3vw,32px);border-top:1px solid var(--line)}
+.ba-did ol{list-style:none;counter-reset:s;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 28px}
+.ba-did li{counter-increment:s;display:flex;gap:14px;align-items:baseline;font-size:15px}
+.ba-did li::before{content:counter(s,decimal-leading-zero);font:500 12px/1 var(--mono);color:#C7F23A}
+@media (max-width:640px){
+  .ba{border-radius:20px;padding:22px 14px}
+  .ba-stage{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px}
+  .ba-arrow{display:none}
+  .ba-tag{font-size:9px;padding:6px 8px}
+  .ba-screen{border-radius:12px}
+  .ba-big{width:56px;height:56px;margin:-28px 0 0 -28px}
+  .ba-big::after{left:22px;top:17px;border-left-width:16px;border-block-width:11px}
+  .ba-bar{flex-wrap:wrap;gap:12px}
+  .ba-prog{order:3;flex-basis:100%}
+  .ba-time{margin-left:auto}
+  .ba-did ol{grid-template-columns:minmax(0,1fr)}
+}

@@ -167,6 +167,27 @@ var VIDEOS = {
   'afc-film-2': { t: 'AFC · Film 02', d: 'AI fashion film · 1:1', r: '1/1', s: 't' },
   'afc-film-3': { t: 'AFC · Film 03', d: 'AI fashion film · 1:1', r: '1/1', s: 't' }
 };
+/* BEFORE / AFTER — template: add an entry, put <id>-before.mp4 / <id>-after.mp4 (+ .jpg posters) in assets/video.
+   cuts = the pieces of the raw clip kept in the edit, in frames [start, end) at fps — lets the raw follow the edit. */
+var BEFORE_AFTER = [
+  {
+    id: 'twins', title: 'Jamal Twins', r: '9/16', fps: 25,
+    tag: { en: 'Talking-head reel · After Effects', fr: 'Reel face caméra · After Effects' },
+    intro: { en: 'A raw phone clip turned into a reel that holds attention: tighter pacing, animated Arabic captions, depth and a branded finish.',
+             fr: 'Un clip brut filmé au téléphone transformé en reel qui retient l’attention : rythme resserré, sous-titres arabes animés, profondeur et une fin signée.' },
+    cuts: [[0, 81], [90, 159], [170, 288], [298, 400], [411, 492], [501, 523], [537, 668], [682, 702]],
+    steps: [
+      { en: 'Pause cut — 7 silences removed', fr: 'Montage des pauses — 7 silences supprimés' },
+      { en: 'Clean-up — old logo removed, banding fixed', fr: 'Nettoyage — ancien logo retiré, banding corrigé' },
+      { en: 'Arabic captions revealed word by word', fr: 'Sous-titres arabes révélés mot par mot' },
+      { en: 'Numbers placed behind the speaker (person matte)', fr: 'Chiffres placés derrière l’orateur (masque de détourage)' },
+      { en: 'Camera moves — wide / close on key words', fr: 'Mouvements de caméra — large / serré sur les mots clés' },
+      { en: 'Colour grade — darker, cooler background', fr: 'Étalonnage — fond plus sombre et plus froid' },
+      { en: 'Sound design — SFX on key moments', fr: 'Sound design — SFX sur les moments clés' },
+      { en: 'End card — animated OUAFI logo', fr: 'Carton de fin — logo OUAFI animé' }
+    ]
+  }
+];
 var MAIN_REEL = ['aui-open-doors-landscape', 'aui-open-doors-story', 'aui-morocco-canada', 'montagnes-02', 'aui-open-doors-portrait', 'aui-throne-day', 'aui-throne-day-2', 'afl-germany-history', 'montagnes-01', 'montagnes-03'];
 
 var LOGOS = [
@@ -221,8 +242,8 @@ var I18N = {
   }
 };
 var UI = {
-  en: { view: 'View project', all: 'All', editorial: 'Editorial series', concept: 'Concept ads', client: 'Client', role: 'Role', year: 'Year', deliv: 'Deliverables', next: 'Next project', video: 'Video', copied: 'Copied ✓', fail: 'Copy failed', of: 'of', feat: 'Featured experience · Internship', case: 'View the case study' },
-  fr: { view: 'Voir le projet', all: 'Tout', editorial: 'Séries éditoriales', concept: 'Pubs concept', client: 'Client', role: 'Rôle', year: 'Année', deliv: 'Livrables', next: 'Projet suivant', video: 'Vidéo', copied: 'Copié ✓', fail: 'Échec', of: 'sur', feat: 'Expérience phare · Stage', case: 'Voir l’étude de cas' }
+  en: { view: 'View project', all: 'All', editorial: 'Editorial series', concept: 'Concept ads', client: 'Client', role: 'Role', year: 'Year', deliv: 'Deliverables', next: 'Next project', video: 'Video', copied: 'Copied ✓', fail: 'Copy failed', of: 'of', feat: 'Featured experience · Internship', case: 'View the case study', ba: 'Before / After', before: 'Before', after: 'After', raw: 'raw footage', edit: 'final edit', play: 'Play both', pause: 'Pause', sound: 'Sound', did: 'What I did' },
+  fr: { view: 'Voir le projet', all: 'Tout', editorial: 'Séries éditoriales', concept: 'Pubs concept', client: 'Client', role: 'Rôle', year: 'Année', deliv: 'Livrables', next: 'Projet suivant', video: 'Vidéo', copied: 'Copié ✓', fail: 'Échec', of: 'sur', feat: 'Expérience phare · Stage', case: 'Voir l’étude de cas', ba: 'Avant / Après', before: 'Avant', after: 'Après', raw: 'vidéo brute', edit: 'montage final', play: 'Lire les deux', pause: 'Pause', sound: 'Son', did: 'Ce que j’ai fait' }
 };
 
 /* =========================================================
@@ -377,7 +398,7 @@ function applyI18n() {
 }
 
 function renderAll() {
-  applyI18n(); renderClients(); renderFeatured(); renderProjects(); renderPosters(); renderReel(); renderIdentity(); renderStats();
+  applyI18n(); renderClients(); renderFeatured(); renderProjects(); renderPosters(); renderReel(); renderBA(); renderIdentity(); renderStats();
   observeReveal();
   if (caseOpen) openCase(caseOpen, true);
 }
@@ -457,6 +478,77 @@ function playClip(s) {
   vid.addEventListener('play', function () { document.querySelectorAll('.screen video').forEach(function (o) { if (o !== vid) o.pause(); }); });
 }
 document.addEventListener('click', function (e) { var s = e.target.closest && e.target.closest('.screen'); if (s) playClip(s); });
+
+/* =========================================================
+   BEFORE / AFTER (raw clip follows the edit, cut by cut)
+   ========================================================= */
+function renderBA() {
+  $('ba').innerHTML = BEFORE_AFTER.map(function (b, i) {
+    var v = A + 'video/' + b.id;
+    return '<article class="ba" data-ba="' + i + '" data-rv>' +
+      '<header class="ba-head"><span class="ba-kick">' + u('ba') + '</span><h3>' + esc(b.title) + '</h3><p>' + esc(tr(b.tag)) + '</p></header>' +
+      '<div class="ba-stage">' +
+        '<figure class="ba-side"><span class="ba-tag">' + u('before') + ' · ' + u('raw') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-b" muted playsinline preload="metadata" poster="' + v + '-before.jpg" src="' + v + '-before.mp4"></video></div></figure>' +
+        '<div class="ba-arrow" aria-hidden="true">→</div>' +
+        '<figure class="ba-side"><span class="ba-tag hot">' + u('after') + ' · ' + u('edit') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-a" playsinline preload="metadata" poster="' + v + '-after.jpg" src="' + v + '-after.mp4"></video><span class="ba-big" aria-hidden="true"></span></div></figure>' +
+      '</div>' +
+      '<div class="ba-bar"><button type="button" class="ba-play"><i></i><span>' + u('play') + '</span></button>' +
+        '<div class="ba-prog" role="slider" aria-label="Seek" tabindex="0"><b></b></div><span class="ba-time">0:00</span>' +
+        '<button type="button" class="ba-mute" aria-pressed="false">' + u('sound') + ' <em>on</em></button></div>' +
+      '<p class="ba-sub">' + esc(tr(b.intro)) + '</p>' +
+      '<div class="ba-did"><span class="ba-kick">' + u('did') + '</span><ol>' + b.steps.map(function (st) { return '<li>' + esc(tr(st)) + '</li>'; }).join('') + '</ol></div>' +
+    '</article>';
+  }).join('');
+  [].forEach.call($('ba').querySelectorAll('.ba'), setupBA);
+}
+function fmt(t) { t = Math.max(0, Math.floor(t || 0)); return Math.floor(t / 60) + ':' + (t % 60 < 10 ? '0' : '') + (t % 60); }
+function setupBA(el) {
+  var b = BEFORE_AFTER[+el.dataset.ba], va = el.querySelector('.ba-a'), vb = el.querySelector('.ba-b');
+  var btn = el.querySelector('.ba-play'), prog = el.querySelector('.ba-prog'), bar = prog.querySelector('b'), time = el.querySelector('.ba-time'), mute = el.querySelector('.ba-mute');
+  var raf = 0;
+  function rawTime(t) {                      // edit time -> raw time (null = end card, raw has nothing there)
+    if (!b.cuts) return t;
+    var f = t * b.fps, acc = 0;
+    for (var i = 0; i < b.cuts.length; i++) {
+      var len = b.cuts[i][1] - b.cuts[i][0];
+      if (f < acc + len) return (b.cuts[i][0] + f - acc) / b.fps;
+      acc += len;
+    }
+    return null;
+  }
+  function sync() {
+    var target = rawTime(va.currentTime);
+    if (target === null) { if (!vb.paused) vb.pause(); }
+    else {
+      if (Math.abs(vb.currentTime - target) > 0.09) vb.currentTime = target;
+      if (!va.paused && vb.paused) vb.play().catch(function () {});
+    }
+    if (va.duration) bar.style.width = (va.currentTime / va.duration * 100) + '%';
+    time.textContent = fmt(va.currentTime) + ' / ' + fmt(va.duration);
+  }
+  function loop() { sync(); if (!va.paused) raf = requestAnimationFrame(loop); }
+  function state() { var p = !va.paused; el.classList.toggle('on', p); btn.querySelector('span').textContent = p ? u('pause') : u('play'); }
+  function toggle() { if (va.paused) va.play().catch(function () {}); else va.pause(); }
+  va.addEventListener('play', function () {
+    document.querySelectorAll('video').forEach(function (o) { if (o !== va && o !== vb) o.pause(); });
+    state(); cancelAnimationFrame(raf); loop();
+  });
+  va.addEventListener('pause', function () { vb.pause(); state(); sync(); });
+  va.addEventListener('ended', function () { vb.pause(); state(); });
+  va.addEventListener('seeked', sync);
+  va.addEventListener('loadedmetadata', sync);
+  btn.addEventListener('click', toggle);
+  el.querySelectorAll('.ba-screen').forEach(function (s) { s.addEventListener('click', toggle); });
+  mute.addEventListener('click', function () { va.muted = !va.muted; mute.setAttribute('aria-pressed', va.muted); mute.querySelector('em').textContent = va.muted ? 'off' : 'on'; });
+  function seekTo(x) { var r = prog.getBoundingClientRect(); if (va.duration) { va.currentTime = Math.min(Math.max((x - r.left) / r.width, 0), 1) * va.duration; sync(); } }
+  prog.addEventListener('click', function (e) { seekTo(e.clientX); });
+  prog.addEventListener('keydown', function (e) { if (e.key === 'ArrowRight') { va.currentTime += 2; e.preventDefault(); } if (e.key === 'ArrowLeft') { va.currentTime -= 2; e.preventDefault(); } });
+}
+/* any other video that starts pauses the before/after players */
+document.addEventListener('play', function (e) {
+  if (e.target.classList && (e.target.classList.contains('ba-a') || e.target.classList.contains('ba-b'))) return;
+  document.querySelectorAll('.ba-a').forEach(function (v) { v.pause(); });
+}, true);
 
 /* =========================================================
    LIGHTBOX
