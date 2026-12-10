@@ -171,6 +171,23 @@ var VIDEOS = {
    cuts = the pieces of the raw clip kept in the edit, in frames [start, end) at fps — lets the raw follow the edit. */
 var BEFORE_AFTER = [
   {
+    id: 'nike-lmarka', title: 'Nike · Lmarka EP01', r: '9/16', fps: 30,
+    tag: { en: 'YouTube series hook · After Effects', fr: 'Hook de série YouTube · After Effects' },
+    labels: { before: { en: 'voice only', fr: 'voix seule' }, after: { en: 'motion design', fr: 'motion design' } },
+    intro: { en: 'The hook of “Lmarka”, a YouTube series in Moroccan Darija about how big brands really work. I started with nothing but a voice-over and built every frame on top of it: each word, cut and sound timed to the voice.',
+             fr: 'Le hook de « Lmarka », une série YouTube en darija marocaine sur le fonctionnement des grandes marques. Je suis parti d’une simple voix off et j’ai construit chaque image dessus : chaque mot, chaque coupe et chaque son calés sur la voix.' },
+    link: { url: 'https://youtu.be/P8TF1Im0Ywg', en: 'Watch the full episode on YouTube', fr: 'Voir l’épisode complet sur YouTube' },
+    steps: [
+      { en: 'Script and research written in Darija', fr: 'Script et recherche écrits en darija' },
+      { en: 'AI voice-over, directed line by line', fr: 'Voix off IA, dirigée phrase par phrase' },
+      { en: 'Art direction — archive collage: aged paper, cut-out photos, tape', fr: 'Direction artistique — collage d’archives : papier vieilli, photos découpées, scotch' },
+      { en: 'Kinetic Arabic typography synced to every word', fr: 'Typographie arabe animée, calée sur chaque mot' },
+      { en: 'Camera moves and transitions on the beats', fr: 'Mouvements de caméra et transitions sur le rythme' },
+      { en: 'Sound design and music mix under the voice', fr: 'Sound design et mixage de la musique sous la voix' },
+      { en: '16:9 for YouTube and 9:16 for Reels from one timeline', fr: '16:9 pour YouTube et 9:16 pour les Reels depuis une seule timeline' }
+    ]
+  },
+  {
     id: 'twins', title: 'Twins', r: '9/16', fps: 25, v: '-v2',
     tag: { en: 'Talking-head reel · After Effects', fr: 'Reel face caméra · After Effects' },
     intro: { en: 'A raw phone clip turned into a reel that holds attention: tighter pacing, animated Arabic captions, depth and a branded finish.',
@@ -488,14 +505,15 @@ function renderBA() {
     return '<article class="ba" data-ba="' + i + '" data-rv>' +
       '<header class="ba-head"><span class="ba-kick">' + u('ba') + '</span><h3>' + esc(b.title) + '</h3><p>' + esc(tr(b.tag)) + '</p></header>' +
       '<div class="ba-stage">' +
-        '<figure class="ba-side"><span class="ba-tag">' + u('before') + ' · ' + u('raw') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-b" muted playsinline preload="metadata" poster="' + v + '-before.jpg" src="' + v + '-before.mp4"></video></div></figure>' +
+        '<figure class="ba-side"><span class="ba-tag">' + u('before') + ' · ' + (b.labels ? tr(b.labels.before) : u('raw')) + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-b" muted playsinline preload="metadata" poster="' + v + '-before.jpg" src="' + v + '-before.mp4"></video></div></figure>' +
         '<div class="ba-arrow" aria-hidden="true">→</div>' +
-        '<figure class="ba-side"><span class="ba-tag hot">' + u('after') + ' · ' + u('edit') + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-a" playsinline preload="metadata" poster="' + v + '-after.jpg" src="' + v + '-after' + (b.v || '') + '.mp4"></video><span class="ba-big" aria-hidden="true"></span></div></figure>' +
+        '<figure class="ba-side"><span class="ba-tag hot">' + u('after') + ' · ' + (b.labels ? tr(b.labels.after) : u('edit')) + '</span><div class="ba-screen" style="aspect-ratio:' + b.r + '"><video class="ba-a" playsinline preload="metadata" poster="' + v + '-after.jpg" src="' + v + '-after' + (b.v || '') + '.mp4"></video><span class="ba-big" aria-hidden="true"></span></div></figure>' +
       '</div>' +
       '<div class="ba-bar"><button type="button" class="ba-play"><i></i><span>' + u('play') + '</span></button>' +
         '<div class="ba-prog" role="slider" aria-label="Seek" tabindex="0"><b></b></div><span class="ba-time">0:00</span>' +
         '<button type="button" class="ba-mute" aria-pressed="false">' + u('sound') + ' <em>on</em></button></div>' +
       '<p class="ba-sub">' + esc(tr(b.intro)) + '</p>' +
+      (b.link ? '<p class="ba-link"><a href="' + b.link.url + '" target="_blank" rel="noopener">▶ ' + esc(tr(b.link)) + ' ↗</a></p>' : '') +
       '<div class="ba-did"><span class="ba-kick">' + u('did') + '</span><ol>' + b.steps.map(function (st) { return '<li>' + esc(tr(st)) + '</li>'; }).join('') + '</ol></div>' +
     '</article>';
   }).join('');
